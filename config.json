@@ -1,0 +1,108 @@
+{
+  "brand": "RAJKUMAR.DESIGN",
+  "owner": "Rajkumar Kharatmol",
+  "availability": {
+    "text": "Available for Monthly Retainers • 2026",
+    "status": "open"
+  },
+  "contact": {
+    "email": "",
+    "formspreeUrl": ""
+  },
+  "packages": [
+    {
+      "name": "Single Thumbnail",
+      "tag": "/ design",
+      "price": "$75",
+      "description": "Ideal for testing a high-priority upload or one-off concept.",
+      "popular": false,
+      "features": [
+        "1 custom 16:9 thumbnail",
+        "2 concept directions",
+        "48-hour turnaround"
+      ]
+    },
+    {
+      "name": "4-Pack Starter",
+      "tag": "/ 4 designs",
+      "price": "$260",
+      "description": "Built for creators launching a consistent monthly upload cadence.",
+      "popular": true,
+      "features": [
+        "4 custom thumbnails",
+        "A/B title & visual pairing",
+        "Priority 24–48h delivery"
+      ]
+    },
+    {
+      "name": "Monthly Retainer",
+      "tag": "/ month",
+      "price": "$850",
+      "description": "Full-channel packaging partnership for high-growth YouTube teams.",
+      "popular": false,
+      "features": [
+        "Up to 12 thumbnails + A/B variants",
+        "Dedicated Slack / Discord channel",
+        "CTR audit & packaging strategy"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "niche": "Documentary",
+      "nicheLabel": "Documentary",
+      "title": "GONE IN 6 HOURS",
+      "sampleYtTitle": "How One Island Vanished Overnight",
+      "notes": "Deep Archive • 1.4M views • 24:18 • SATELLITE PROOF",
+      "img": ""
+    },
+    {
+      "id": 2,
+      "niche": "Finance",
+      "nicheLabel": "Finance",
+      "title": "THE $100K TRAP",
+      "sampleYtTitle": "Why $100K Feels Like Minimum Wage Now",
+      "notes": "Macro Signal • 890K views • 16:42 • REAL PURCHASING POWER",
+      "img": ""
+    },
+    {
+      "id": 3,
+      "niche": "Storytelling",
+      "nicheLabel": "Storytelling",
+      "title": "ZERO THRUST",
+      "sampleYtTitle": "The Pilot Who Landed Without Engines",
+      "notes": "Blackbox Stories • 2.1M views • 31:05 • 38,000 FT GLIDE",
+      "img": ""
+    },
+    {
+      "id": 4,
+      "niche": "Finance",
+      "nicheLabel": "Finance",
+      "title": "$4B EMPTY",
+      "sampleYtTitle": "Inside the $4B Ghost City Nobody Bought",
+      "notes": "Capital Uncut • 640K views • 19:50 • 0% OCCUPANCY",
+      "img": ""
+    }
+  ],
+  "beforeAfter": {
+    "beforeTitle": "HOW THE 2008 HOUSING CRASH ACTUALLY HAPPENED IN DETAIL (PART 1)",
+    "beforeNote": "EPISODE 42 • FULL BREAKDOWN • Subscribe & Like",
+    "afterTitle": "THE $11T LIE",
+    "afterNote": "One chart. Zero warning.",
+    "points": [
+      {
+        "title": "01 • 12 Words → 3 Words",
+        "detail": "Cut redundant title repetition into a punchy 3-word curiosity hook readable at 168px."
+      },
+      {
+        "title": "02 • Single Focal Anchor",
+        "detail": "Replaced 5 competing boxes with one high-contrast crashing trendline."
+      },
+      {
+        "title": "03 • Dark-Mode Separation",
+        "detail": "Crisp #F8FAFC type and #FF3B30 accent pop cleanly against YouTube's dark feed."
+      }
+    ]
+  }
+}
