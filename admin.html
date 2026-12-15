@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — RAJKUMAR.DESIGN</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background-color: #0B0D10; color: #F8FAFC; font-family: Inter, system-ui, -apple-system, sans-serif; }
+    .card-surface { background-color: #12161F; border: 1px solid rgba(248, 250, 252, 0.1); }
+    .field { background-color: #0B0D10; border: 1px solid rgba(248, 250, 252, 0.12); color: #F8FAFC; }
+    .field:focus { outline: none; border-color: #FF3B30; }
+  </style>
+</head>
+<body class="bg-[#0B0D10] text-[#F8FAFC] antialiased min-h-screen pb-20">
+
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#0B0D10]/90 border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#FF3B30]"></span>
+        <div>
+          <h1 class="font-extrabold tracking-tight text-base sm:text-lg leading-none">Portfolio Admin Dashboard</h1>
+          <p id="load-status" class="text-[11px] text-slate-400 mt-1">Loading ./config.json...</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="./index.html" class="px-3.5 py-2 rounded-lg card-surface hover:border-white/25 text-xs font-semibold transition">View Portfolio</a>
+        <button id="btn-copy" onclick="copyConfig()" class="px-3.5 py-2 rounded-lg card-surface hover:border-[#FF3B30] text-xs font-semibold transition">Copy config.json</button>
+        <button onclick="downloadConfig()" class="px-3.5 py-2 rounded-lg card-surface hover:border-[#FF3B30] text-xs font-semibold transition">Download config.json</button>
+        <a href="#github-panel" class="px-3.5 py-2 rounded-lg bg-[#FF3B30] hover:bg-[#e0352b] text-white text-xs font-semibold transition">Save &amp; Upload to GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 space-y-8">
+
+    <!-- 1. Availability & Contact -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <section class="card-surface rounded-2xl p-6 space-y-4">
+        <div>
+          <p class="text-xs uppercase tracking-widest text-[#FF3B30] font-semibold">01 • Status</p>
+          <h2 class="text-lg font-bold mt-0.5">Brand &amp; Availability</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Brand Name</label>
+            <input id="cfg-brand" type="text" class="field w-full px-3 py-2 rounded-lg text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Owner Name</label>
+            <input id="cfg-owner" type="text" class="field w-full px-3 py-2 rounded-lg text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Availability Banner Text</label>
+          <input id="cfg-avail-text" type="text" class="field w-full px-3 py-2 rounded-lg text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Availability Status</label>
+          <select id="cfg-avail-status" class="field w-full px-3 py-2 rounded-lg text-sm">
+            <option value="open">open (Green Pulse)</option>
+            <option value="limited">limited (Amber Pulse)</option>
+            <option value="booked">booked (Red)</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="card-surface rounded-2xl p-6 space-y-4">
+        <div>
+          <p class="text-xs uppercase tracking-widest text-[#FF3B30] font-semibold">02 • Inquiries</p>
+          <h2 class="text-lg font-bold mt-0.5">Contact &amp; Formspree</h2>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Direct Contact Email (optional)</label>
+          <input id="cfg-email" type="email" placeholder="hello@yourdomain.com" class="field w-full px-3 py-2 rounded-lg text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Formspree Endpoint URL (optional)</label>
+          <input id="cfg-formspree" type="url" placeholder="https://formspree.io/f/your-id" class="field w-full px-3 py-2 rounded-lg text-sm" />
+          <p class="text-[11px] text-slate-400 mt-1.5">Leave blank to use local confirmation fallback on the portfolio page.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- 2. Packages -->
+    <section class="card-surface rounded-2xl p-6 space-y-5">
+      <div>
+        <p class="text-xs uppercase tracking-widest text-[#FF3B30] font-semibold">03 • Pricing</p>
+        <h2 class="text-lg font-bold mt-0.5">Packages &amp; Features</h2>
+      </div>
+      <div id="packages-editor" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- 3. Thumbnail Projects -->
+    <section class="card-surface rounded-2xl p-6 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p class="text-xs uppercase tracking-widest text-[#FF3B30] font-semibold">04 • Portfolio Grid</p>
+          <h2 class="text-lg font-bold mt-0.5">Thumbnail Projects</h2>
+        </div>
+        <button onclick="addProject()" class="px-4 py-2 rounded-lg bg-[#FF3B30] hover:bg-[#e0352b] text-white text-xs font-semibold transition">+ Add Project</button>
+      </div>
+      <div id="projects-editor" class="space-y-4"></div>
+    </section>
+
+    <!-- 4. Before & After -->
+    <section class="card-surface rounded-2xl p-6 space-y-5">
+      <div>
+        <p class="text-xs uppercase tracking-widest text-[#FF3B30] font-semibold">05 • Comparison</p>
+        <h2 class="text-lg font-bold mt-0.5">Before &amp; After Section</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Before Title</label>
+          <input id="ba-before-title" type="text" class="field w-full px-3 py-2 rounded-lg text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Before Note</label>
+          <input id="ba-before-note" type="text" class="field w-full px-3 py-2 rounded-lg text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">After Title</label>
+          <input id="ba-after-title" type="text" class="field w-full px-3 py-2 rounded-lg text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">After Note</label>
+          <input id="ba-after-note" type="text" class="field w-full px-3 py-2 rounded-lg text-sm" />
+        </div>
+      </div>
+      <div id="ba-points-editor" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- 5. GitHub Upload Panel -->
+    <section id="github-panel" class="card-surface rounded-2xl p-6 space-y-4 border-[#FF3B30]/40">
+      <div>
+        <p class="text-xs uppercase tracking-widest text-[#FF3B30] font-semibold">06 • Optional Direct Publish</p>
+        <h2 class="text-lg font-bold mt-0.5">Save &amp; Upload to GitHub</h2>
+        <p class="text-xs text-slate-400 mt-1">Commits <code class="text-slate-200">config.json</code> directly via the GitHub Contents API using a Personal Access Token stored locally in your browser.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Repository (owner/repo)</label>
+          <input id="gh-repo" type="text" value="rakh1411/thumbnail-portfolio" class="field w-full px-3 py-2 rounded-lg text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Branch</label>
+          <input id="gh-branch" type="text" value="main" class="field w-full px-3 py-2 rounded-lg text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Commit Message</label>
+          <input id="gh-msg" type="text" value="Update config.json via Admin Dashboard" class="field w-full px-3 py-2 rounded-lg text-sm" />
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-3 items-end">
+        <div class="flex-1 w-full">
+          <label class="block text-xs text-slate-400 mb-1">GitHub Personal Access Token (saved in localStorage)</label>
+          <input id="gh-token" type="password" placeholder="ghp_..." class="field w-full px-3 py-2 rounded-lg text-sm" />
+        </div>
+        <button onclick="clearToken()" class="px-3.5 py-2 rounded-lg card-surface hover:border-white/25 text-xs font-semibold shrink-0">Clear Token</button>
+        <button id="btn-gh-upload" onclick="uploadToGitHub()" class="px-5 py-2 rounded-lg bg-[#FF3B30] hover:bg-[#e0352b] text-white text-xs font-semibold shrink-0 transition">Save &amp; Upload to GitHub</button>
+      </div>
+      <p id="gh-status" class="hidden text-xs font-medium pt-1"></p>
+    </section>
+
+    <!-- 6. Live JSON Preview -->
+    <section class="card-surface rounded-2xl p-6 space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-bold text-slate-200">Live config.json Preview</h2>
+        <button onclick="copyConfig()" class="text-xs text-[#FF3B30] font-semibold hover:underline">Copy JSON</button>
+      </div>
+      <pre id="json-preview" class="bg-[#0B0D10] border border-white/10 rounded-xl p-4 text-xs text-slate-300 overflow-x-auto max-h-96"></pre>
+    </section>
+  </main>
+
+  <script>
+    const TOKEN_KEY = 'gh_pat_thumbnail_portfolio';
+    const FALLBACK_CONFIG = {
+      brand: "RAJKUMAR.DESIGN",
+      owner: "Rajkumar Kharatmol",
+      availability: { text: "Available for Monthly Retainers • 2026", status: "open" },
+      contact: { email: "", formspreeUrl: "" },
+      packages: [
+        { name: "Single Thumbnail", tag: "/ design", price: "$75", description: "Ideal for testing a high-priority upload or one-off concept.", popular: false, features: ["1 custom 16:9 thumbnail", "2 concept directions", "48-hour turnaround"] },
+        { name: "4-Pack Starter", tag: "/ 4 designs", price: "$260", description: "Built for creators launching a consistent monthly upload cadence.", popular: true, features: ["4 custom thumbnails", "A/B title & visual pairing", "Priority 24–48h delivery"] },
+        { name: "Monthly Retainer", tag: "/ month", price: "$850", description: "Full-channel packaging partnership for high-growth YouTube teams.", popular: false, features: ["Up to 12 thumbnails + A/B variants", "Dedicated Slack / Discord channel", "CTR audit & packaging strategy"] }
+      ],
+      projects: [
+        { id: 1, niche: "Documentary", nicheLabel: "Documentary", title: "GONE IN 6 HOURS", sampleYtTitle: "How One Island Vanished Overnight", notes: "Deep Archive • 1.4M views • 24:18 • SATELLITE PROOF", img: "" },
+        { id: 2, niche: "Finance", nicheLabel: "Finance", title: "THE $100K TRAP", sampleYtTitle: "Why $100K Feels Like Minimum Wage Now", notes: "Macro Signal • 890K views • 16:42 • REAL PURCHASING POWER", img: "" },
+        { id: 3, niche: "Storytelling", nicheLabel: "Storytelling", title: "ZERO THRUST", sampleYtTitle: "The Pilot Who Landed Without Engines", notes: "Blackbox Stories • 2.1M views • 31:05 • 38,000 FT GLIDE", img: "" },
+        { id: 4, niche: "Finance", nicheLabel: "Finance", title: "$4B EMPTY", sampleYtTitle: "Inside the $4B Ghost City Nobody Bought", notes: "Capital Uncut • 640K views • 19:50 • 0% OCCUPANCY", img: "" }
+      ],
+      beforeAfter: {
+        beforeTitle: "HOW THE 2008 HOUSING CRASH ACTUALLY HAPPENED IN DETAIL (PART 1)",
+        beforeNote: "EPISODE 42 • FULL BREAKDOWN • Subscribe & Like",
+        afterTitle: "THE $11T LIE",
+        afterNote: "One chart. Zero warning.",
+        points: [
+          { title: "01 • 12 Words → 3 Words", detail: "Cut redundant title repetition into a punchy 3-word curiosity hook readable at 168px." },
+          { title: "02 • Single Focal Anchor", detail: "Replaced 5 competing boxes with one high-contrast crashing trendline." },
+          { title: "03 • Dark-Mode Separation", detail: "Crisp #F8FAFC type and #FF3B30 accent pop cleanly against YouTube's dark feed." }
+        ]
+      }
+    };
+
+    let config = structuredClone(FALLBACK_CONFIG);
+
+    function esc(str) {
+      return String(str ?? '').replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
+    }
+
+    function updatePreview() {
+      document.getElementById('json-preview').textContent = JSON.stringify(config, null, 2);
+    }
+
+    function bindTopFields() {
+      const brandEl = document.getElementById('cfg-brand');
+      const ownerEl = document.getElementById('cfg-owner');
+      const avTextEl = document.getElementById('cfg-avail-text');
+      const avStatusEl = document.getElementById('cfg-avail-status');
+      const emailEl = document.getElementById('cfg-email');
+      const formEl = document.getElementById('cfg-formspree');
+
+      brandEl.value = config.brand || '';
+      ownerEl.value = config.owner || '';
+      avTextEl.value = config.availability?.text || '';
+      avStatusEl.value = config.availability?.status || 'open';
+      emailEl.value = config.contact?.email || '';
+      formEl.value = config.contact?.formspreeUrl || '';
+
+      brandEl.oninput = e => { config.brand = e.target.value; updatePreview(); };
+      ownerEl.oninput = e => { config.owner = e.target.value; updatePreview(); };
+      avTextEl.oninput = e => { config.availability.text = e.target.value; updatePreview(); };
+      avStatusEl.onchange = e => { config.availability.status = e.target.value; updatePreview(); };
+      emailEl.oninput = e => { config.contact.email = e.target.value; updatePreview(); };
+      formEl.oninput = e => { config.contact.formspreeUrl = e.target.value; updatePreview(); };
+    }
+
+    function renderPackagesEditor() {
+      const container = document.getElementById('packages-editor');
+      container.innerHTML = (config.packages || []).map((pkg, i) => `
+        <div class="bg-[#0B0D10] border border-white/10 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-[#FF3B30]">Package ${i + 1}</span>
+            <label class="inline-flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer">
+              <input type="checkbox" ${pkg.popular ? 'checked' : ''} onchange="updatePkg(${i}, 'popular', this.checked)" class="accent-[#FF3B30]" />
+              Popular
+            </label>
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Name</label>
+            <input type="text" value="${esc(pkg.name)}" oninput="updatePkg(${i}, 'name', this.value)" class="field w-full px-2.5 py-1.5 rounded-lg text-xs" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Price</label>
+              <input type="text" value="${esc(pkg.price)}" oninput="updatePkg(${i}, 'price', this.value)" class="field w-full px-2.5 py-1.5 rounded-lg text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Tag</label>
+              <input type="text" value="${esc(pkg.tag)}" oninput="updatePkg(${i}, 'tag', this.value)" class="field w-full px-2.5 py-1.5 rounded-lg text-xs" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Description</label>
+            <input type="text" value="${esc(pkg.description)}" oninput="updatePkg(${i}, 'description', this.value)" class="field w-full px-2.5 py-1.5 rounded-lg text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Features (one per line)</label>
+            <textarea rows="3" oninput="updatePkgFeatures(${i}, this.value)" class="field w-full px-2.5 py-1.5 rounded-lg text-xs">${esc((pkg.features || []).join('\n'))}</textarea>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updatePkg(i, key, val) {
+      config.packages[i][key] = val;
+      updatePreview();
+    }
+
+    function updatePkgFeatures(i, text) {
+      config.packages[i].features = text.split('\n').map(s => s.trim()).filter(Boolean);
+      updatePreview();
+    }
+
+    function renderProjectsEditor() {
+      const container = document.getElementById('projects-editor');
+      if (!config.projects.length) {
+        container.innerHTML = '<p class="text-xs text-slate-400">No projects yet. Click "+ Add Project" to create one.</p>';
+        return;
+      }
+      container.innerHTML = config.projects.map((p, i) => `
+        <div class="bg-[#0B0D10] border border-white/10 rounded-xl p-4 grid grid-cols-1 lg:grid-cols-4 gap-4 items-start">
+          <div class="aspect-video rounded-lg overflow-hidden bg-[#12161F] border border-white/10 flex items-center justify-center p-3 text-center">
+            ${p.img && p.img.trim()
+              ? `<img src="${esc(p.img)}" alt="${esc(p.title)}" class="w-full h-full object-cover" />`
+              : `<div><span class="inline-block px-2 py-0.5 rounded bg-[#FF3B30] text-[10px] font-bold uppercase mb-1">${esc(p.nicheLabel || p.niche || 'Niche')}</span><p class="text-sm font-black leading-tight">${esc(p.title || 'TITLE')}</p></div>`}
+          </div>
+          <div class="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Thumbnail Hook Title</label>
+              <input type="text" value="${esc(p.title)}" oninput="updateProj(${i}, 'title', this.value)" class="field w-full px-2.5 py-1.5 rounded-lg text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Sample YouTube Title</label>
+              <input type="text" value="${esc(p.sampleYtTitle)}" oninput="updateProj(${i}, 'sampleYtTitle', this.value)" class="field w-full px-2.5 py-1.5 rounded-lg text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Niche (Filter Key)</label>
+              <input type="text" value="${esc(p.niche)}" oninput="updateProj(${i}, 'niche', this.value)" class="field w-full px-2.5 py-1.5 rounded-lg text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Niche Label</label>
+              <input type="text" value="${esc(p.nicheLabel)}" oninput="updateProj(${i}, 'nicheLabel', this.value)" class="field w-full px-2.5 py-1.5 rounded-lg text-xs" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] text-slate-400 mb-1">Notes / Metadata</label>
+              <input type="text" value="${esc(p.notes)}" oninput="updateProj(${i}, 'notes', this.value)" class="field w-full px-2.5 py-1.5 rounded-lg text-xs" />
+            </div>
+            <div class="sm:col-span-2 flex flex-col sm:flex-row gap-2 items-end">
+              <div class="flex-1 w-full">
+                <label class="block text-[11px] text-slate-400 mb-1">Image URL (optional)</label>
+                <input type="text" value="${esc(p.img)}" placeholder="https://..." oninput="updateProj(${i}, 'img', this.value)" class="field w-full px-2.5 py-1.5 rounded-lg text-xs" />
+              </div>
+              <button onclick="deleteProject(${i})" class="px-3 py-1.5 rounded-lg bg-red-950/70 hover:bg-[#FF3B30] text-red-200 hover:text-white border border-[#FF3B30]/40 text-xs font-semibold transition shrink-0">Delete</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateProj(i, key, val) {
+      config.projects[i][key] = val;
+      updatePreview();
+    }
+
+    function addProject() {
+      const maxId = config.projects.reduce((m, p) => Math.max(m, Number(p.id) || 0), 0);
+      config.projects.push({
+        id: maxId + 1,
+        niche: "Documentary",
+        nicheLabel: "Documentary",
+        title: "NEW HOOK",
+        sampleYtTitle: "New Sample YouTube Video Title",
+        notes: "Channel • 500K views • 18:00",
+        img: ""
+      });
+      renderProjectsEditor();
+      updatePreview();
+    }
+
+    function deleteProject(i) {
+      config.projects.splice(i, 1);
+      renderProjectsEditor();
+      updatePreview();
+    }
+
+    function renderBeforeAfterEditor() {
+      const ba = config.beforeAfter;
+      const bt = document.getElementById('ba-before-title');
+      const bn = document.getElementById('ba-before-note');
+      const at = document.getElementById('ba-after-title');
+      const an = document.getElementById('ba-after-note');
+      bt.value = ba.beforeTitle || '';
+      bn.value = ba.beforeNote || '';
+      at.value = ba.afterTitle || '';
+      an.value = ba.afterNote || '';
+      bt.oninput = e => { ba.beforeTitle = e.target.value; updatePreview(); };
+      bn.oninput = e => { ba.beforeNote = e.target.value; updatePreview(); };
+      at.oninput = e => { ba.afterTitle = e.target.value; updatePreview(); };
+      an.oninput = e => { ba.afterNote = e.target.value; updatePreview(); };
+
+      document.getElementById('ba-points-editor').innerHTML = (ba.points || []).map((pt, i) => `
+        <div class="bg-[#0B0D10] border border-white/10 rounded-xl p-3 space-y-2">
+          <input type="text" value="${esc(pt.title)}" oninput="updateBaPoint(${i}, 'title', this.value)" class="field w-full px-2.5 py-1.5 rounded-lg text-xs font-semibold" />
+          <textarea rows="2" oninput="updateBaPoint(${i}, 'detail', this.value)" class="field w-full px-2.5 py-1.5 rounded-lg text-xs">${esc(pt.detail)}</textarea>
+        </div>
+      `).join('');
+    }
+
+    function updateBaPoint(i, key, val) {
+      config.beforeAfter.points[i][key] = val;
+      updatePreview();
+    }
+
+    async function copyConfig() {
+      const json = JSON.stringify(config, null, 2);
+      const btn = document.getElementById('btn-copy');
+      try {
+        await navigator.clipboard.writeText(json);
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy config.json'; }, 1800);
+      } catch {
+        alert('Clipboard access denied. Use Download config.json instead.');
+      }
+    }
+
+    function downloadConfig() {
+      const blob = new Blob([JSON.stringify(config, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'config.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function clearToken() {
+      localStorage.removeItem(TOKEN_KEY);
+      document.getElementById('gh-token').value = '';
+      showGhStatus('Saved token cleared from localStorage.', 'text-slate-300');
+    }
+
+    function showGhStatus(msg, cls) {
+      const el = document.getElementById('gh-status');
+      el.textContent = msg;
+      el.className = `text-xs font-medium pt-1 ${cls}`;
+      el.classList.remove('hidden');
+    }
+
+    async function uploadToGitHub() {
+      const repo = document.getElementById('gh-repo').value.trim();
+      const branch = document.getElementById('gh-branch').value.trim() || 'main';
+      const message = document.getElementById('gh-msg').value.trim() || 'Update config.json via Admin Dashboard';
+      const token = document.getElementById('gh-token').value.trim();
+      if (!repo || !token) {
+        showGhStatus('Please enter both Repository (owner/repo) and GitHub Personal Access Token.', 'text-[#FF3B30]');
+        return;
+      }
+      localStorage.setItem(TOKEN_KEY, token);
+      const btn = document.getElementById('btn-gh-upload');
+      btn.disabled = true;
+      btn.textContent = 'Uploading...';
+      try {
+        const apiUrl = `https://api.github.com/repos/${repo}/contents/config.json`;
+        let sha;
+        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
+          headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' }
+        });
+        if (getRes.ok) {
+          const existing = await getRes.json();
+          sha = existing.sha;
+        } else if (getRes.status !== 404) {
+          const err = await getRes.json().catch(() => ({}));
+          throw new Error(err.message || `GET failed (${getRes.status})`);
+        }
+        const jsonStr = JSON.stringify(config, null, 2) + '\n';
+        const content = btoa(unescape(encodeURIComponent(jsonStr)));
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ message, content, branch, ...(sha ? { sha } : {}) })
+        });
+        const data = await putRes.json().catch(() => ({}));
+        if (!putRes.ok) throw new Error(data.message || `PUT failed (${putRes.status})`);
+        showGhStatus(`Committed to ${repo}@${branch} (${data.commit?.sha?.slice(0, 7) || 'done'}).`, 'text-emerald-400');
+      } catch (err) {
+        showGhStatus(`Upload failed: ${err.message}`, 'text-[#FF3B30]');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Save & Upload to GitHub';
+      }
+    }
+
+    async function init() {
+      const savedToken = localStorage.getItem(TOKEN_KEY);
+      if (savedToken) document.getElementById('gh-token').value = savedToken;
+
+      const statusEl = document.getElementById('load-status');
+      try {
+        const res = await fetch('./config.json', { cache: 'no-store' });
+        if (res.ok) {
+          const loaded = await res.json();
+          config = { ...FALLBACK_CONFIG, ...loaded };
+          statusEl.textContent = 'Loaded live ./config.json';
+          statusEl.className = 'text-[11px] text-emerald-400 mt-1';
+        } else {
+          throw new Error('HTTP ' + res.status);
+        }
+      } catch {
+        statusEl.textContent = 'Using fallback defaults (./config.json not reachable)';
+        statusEl.className = 'text-[11px] text-amber-400 mt-1';
+      }
+
+      bindTopFields();
+      renderPackagesEditor();
+      renderProjectsEditor();
+      renderBeforeAfterEditor();
+      updatePreview();
+    }
+
+    init();
+  </script>
+</body>
+</html>
