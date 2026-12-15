@@ -35,7 +35,7 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <a href="#" class="font-extrabold tracking-tight text-lg flex items-center gap-2">
         <span class="w-2.5 h-2.5 rounded-full bg-[#FF3B30]"></span>
-        <span>RAJKUMAR.DESIGN</span>
+        <span id="nav-brand">RAJKUMAR.DESIGN</span>
       </a>
       <nav class="hidden md:flex items-center gap-7 text-sm text-slate-300">
         <a href="#work" class="hover:text-white transition">Work</a>
@@ -49,9 +49,9 @@
 
   <!-- Hero Section -->
   <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-20 pb-16 sm:pt-28 sm:pb-24">
-    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full card-surface text-xs font-medium text-slate-200 mb-6">
-      <span class="w-2 h-2 rounded-full bg-[#FF3B30] animate-pulse"></span>
-      Available for Monthly Retainers • 2026
+    <div id="availability-badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full card-surface text-xs font-medium text-slate-200 mb-6">
+      <span id="availability-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      <span id="availability-text">Available for Monthly Retainers • 2026</span>
     </div>
     <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.08] max-w-3xl">
       Thumbnails Built to <span class="text-[#FF3B30]">Win the Click.</span>
@@ -72,12 +72,7 @@
         <p class="text-xs uppercase tracking-widest text-[#FF3B30] font-semibold">Selected Work</p>
         <h2 class="text-2xl sm:text-3xl font-bold mt-1">Click-Tested Concepts</h2>
       </div>
-      <div class="flex flex-wrap gap-2" id="work-filters">
-        <button data-filter="All" class="filter-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-[#FF3B30] text-white">All</button>
-        <button data-filter="Documentary" class="filter-btn px-4 py-1.5 rounded-lg text-xs font-semibold card-surface text-slate-300 hover:text-white">Documentary</button>
-        <button data-filter="Finance" class="filter-btn px-4 py-1.5 rounded-lg text-xs font-semibold card-surface text-slate-300 hover:text-white">Finance</button>
-        <button data-filter="Storytelling" class="filter-btn px-4 py-1.5 rounded-lg text-xs font-semibold card-surface text-slate-300 hover:text-white">Storytelling</button>
-      </div>
+      <div class="flex flex-wrap gap-2" id="work-filters"></div>
     </div>
     <div id="work-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
   </section>
@@ -90,10 +85,10 @@
     </div>
     <div class="card-surface rounded-2xl p-4 sm:p-6">
       <div id="ba-slider" class="ba-container aspect-video rounded-xl border border-white/10">
-        <!-- BEFORE (Cluttered low-contrast) -->
+        <!-- BEFORE -->
         <div class="absolute inset-0 bg-gradient-to-br from-slate-800 via-slate-700 to-slate-900 p-6 flex flex-col justify-between opacity-90">
           <div class="flex justify-between items-start">
-            <span class="px-2 py-1 bg-slate-600/70 text-[10px] rounded text-slate-300">EPISODE 42 • FULL BREAKDOWN</span>
+            <span id="ba-before-note" class="px-2 py-1 bg-slate-600/70 text-[10px] rounded text-slate-300">EPISODE 42 • FULL BREAKDOWN • Subscribe &amp; Like</span>
             <span class="px-2 py-1 bg-yellow-900/50 text-[10px] rounded text-yellow-200/70">MUST WATCH!!</span>
           </div>
           <div class="grid grid-cols-3 gap-2 opacity-60">
@@ -102,18 +97,17 @@
             <div class="h-16 bg-slate-600 rounded"></div>
           </div>
           <div>
-            <p class="text-lg sm:text-2xl font-bold text-slate-300 leading-tight">HOW THE 2008 HOUSING CRASH ACTUALLY HAPPENED IN DETAIL (PART 1)</p>
-            <p class="text-xs text-slate-400 mt-1">Subscribe &amp; Like • Finance Explained</p>
+            <p id="ba-before-title" class="text-lg sm:text-2xl font-bold text-slate-300 leading-tight">HOW THE 2008 HOUSING CRASH ACTUALLY HAPPENED IN DETAIL (PART 1)</p>
           </div>
           <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/70 text-[11px] font-semibold text-slate-300">BEFORE</span>
         </div>
 
-        <!-- AFTER (Focused high-CTR redesign) -->
+        <!-- AFTER -->
         <div id="ba-after" class="ba-after bg-gradient-to-br from-[#0B0D10] via-[#171C28] to-[#260D10] p-6 sm:p-10 flex items-center justify-between">
           <div class="max-w-[60%]">
-            <span class="inline-block px-2.5 py-1 rounded bg-[#FF3B30] text-[11px] font-bold uppercase tracking-wider mb-3">2008 CRASH</span>
-            <h3 class="text-2xl sm:text-5xl font-black tracking-tight leading-none text-white">THE $11T LIE</h3>
-            <p class="mt-3 text-xs sm:text-sm text-slate-300 font-medium">One chart. Zero warning.</p>
+            <span class="inline-block px-2.5 py-1 rounded bg-[#FF3B30] text-[11px] font-bold uppercase tracking-wider mb-3">REDESIGN</span>
+            <h3 id="ba-after-title" class="text-2xl sm:text-5xl font-black tracking-tight leading-none text-white">THE $11T LIE</h3>
+            <p id="ba-after-note" class="mt-3 text-xs sm:text-sm text-slate-300 font-medium">One chart. Zero warning.</p>
           </div>
           <svg viewBox="0 0 180 120" class="w-36 sm:w-56 h-auto drop-shadow-[0_10px_25px_rgba(255,59,48,0.35)]">
             <rect x="6" y="6" width="168" height="108" rx="12" fill="#12161F" stroke="rgba(255,255,255,0.15)" />
@@ -126,20 +120,7 @@
         <div id="ba-handle" class="ba-handle"><div class="ba-knob">↔</div></div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
-        <div class="p-4 rounded-xl bg-[#0B0D10] border border-white/10">
-          <p class="text-xs font-bold text-[#FF3B30]">01 • 12 Words → 3 Words</p>
-          <p class="text-sm text-slate-300 mt-1">Cut redundant title repetition into a punchy 3-word curiosity hook readable at 168px.</p>
-        </div>
-        <div class="p-4 rounded-xl bg-[#0B0D10] border border-white/10">
-          <p class="text-xs font-bold text-[#FF3B30]">02 • Single Focal Anchor</p>
-          <p class="text-sm text-slate-300 mt-1">Replaced 5 competing boxes with one high-contrast crashing trendline.</p>
-        </div>
-        <div class="p-4 rounded-xl bg-[#0B0D10] border border-white/10">
-          <p class="text-xs font-bold text-[#FF3B30]">03 • Dark-Mode Separation</p>
-          <p class="text-sm text-slate-300 mt-1">Crisp #F8FAFC type and #FF3B30 accent pop cleanly against YouTube's dark feed.</p>
-        </div>
-      </div>
+      <div id="ba-points" class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6"></div>
     </div>
   </section>
 
@@ -170,89 +151,46 @@
   <section id="packages" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-white/10">
     <p class="text-xs uppercase tracking-widest text-[#FF3B30] font-semibold">Packages</p>
     <h2 class="text-2xl sm:text-3xl font-bold mt-1 mb-8">Simple, Creator-Ready Pricing</h2>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="card-surface rounded-2xl p-6 flex flex-col justify-between">
-        <div>
-          <h3 class="text-lg font-bold">Single Thumbnail</h3>
-          <p class="text-3xl font-extrabold mt-3">$75 <span class="text-xs font-normal text-slate-400">/ design</span></p>
-          <ul class="mt-4 space-y-2 text-sm text-slate-300">
-            <li>• 1 custom 16:9 thumbnail</li>
-            <li>• 2 concept directions</li>
-            <li>• 48-hour turnaround</li>
-          </ul>
-        </div>
-        <button onclick="selectPackage('Single Thumbnail')" class="mt-6 w-full py-2.5 rounded-xl card-surface hover:border-[#FF3B30] text-sm font-semibold transition">Select Single Thumbnail</button>
-      </div>
-
-      <div class="card-surface rounded-2xl p-6 border-[#FF3B30]/60 flex flex-col justify-between relative">
-        <span class="absolute -top-3 right-5 px-2.5 py-0.5 rounded-full bg-[#FF3B30] text-[11px] font-bold">POPULAR</span>
-        <div>
-          <h3 class="text-lg font-bold">4-Pack Starter</h3>
-          <p class="text-3xl font-extrabold mt-3">$260 <span class="text-xs font-normal text-slate-400">/ 4 designs</span></p>
-          <ul class="mt-4 space-y-2 text-sm text-slate-300">
-            <li>• 4 custom thumbnails</li>
-            <li>• A/B title &amp; visual pairing</li>
-            <li>• Priority 24–48h delivery</li>
-          </ul>
-        </div>
-        <button onclick="selectPackage('4-Pack Starter')" class="mt-6 w-full py-2.5 rounded-xl bg-[#FF3B30] hover:bg-[#e0352b] text-white text-sm font-semibold transition">Select 4-Pack Starter</button>
-      </div>
-
-      <div class="card-surface rounded-2xl p-6 flex flex-col justify-between">
-        <div>
-          <h3 class="text-lg font-bold">Monthly Retainer</h3>
-          <p class="text-3xl font-extrabold mt-3">$850 <span class="text-xs font-normal text-slate-400">/ month</span></p>
-          <ul class="mt-4 space-y-2 text-sm text-slate-300">
-            <li>• Up to 12 thumbnails + A/B variants</li>
-            <li>• Dedicated Slack / Discord channel</li>
-            <li>• CTR audit &amp; packaging strategy</li>
-          </ul>
-        </div>
-        <button onclick="selectPackage('Monthly Retainer')" class="mt-6 w-full py-2.5 rounded-xl card-surface hover:border-[#FF3B30] text-sm font-semibold transition">Select Monthly Retainer</button>
-      </div>
-    </div>
+    <div id="packages-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
   </section>
 
   <!-- Contact Section -->
   <section id="contact" class="max-w-3xl mx-auto px-4 sm:px-6 py-16 border-t border-white/10">
     <p class="text-xs uppercase tracking-widest text-[#FF3B30] font-semibold">Book a Pack</p>
-    <h2 class="text-2xl sm:text-3xl font-bold mt-1 mb-6">Start Your Next High-CTR Upload</h2>
-    <form id="contact-form" class="card-surface rounded-2xl p-6 sm:p-8 space-y-4">
+    <h2 class="text-2xl sm:text-3xl font-bold mt-1 mb-2">Start Your Next High-CTR Upload</h2>
+    <p id="contact-email-line" class="hidden text-sm text-slate-400 mb-6">Direct email: <a id="contact-email-link" href="#" class="text-[#FF3B30] hover:underline"></a></p>
+    <form id="contact-form" class="card-surface rounded-2xl p-6 sm:p-8 space-y-4 mt-4">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label class="block text-xs text-slate-300 mb-1.5">Your Name</label>
-          <input type="text" required placeholder="Alex Morgan" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0B0D10] border border-white/10 text-sm focus:outline-none focus:border-[#FF3B30]" />
+          <input name="name" type="text" required placeholder="Alex Morgan" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0B0D10] border border-white/10 text-sm focus:outline-none focus:border-[#FF3B30]" />
         </div>
         <div>
           <label class="block text-xs text-slate-300 mb-1.5">Channel URL or Handle</label>
-          <input type="text" required placeholder="@yourchannel" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0B0D10] border border-white/10 text-sm focus:outline-none focus:border-[#FF3B30]" />
+          <input name="channel" type="text" required placeholder="@yourchannel" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0B0D10] border border-white/10 text-sm focus:outline-none focus:border-[#FF3B30]" />
         </div>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label class="block text-xs text-slate-300 mb-1.5">Email</label>
-          <input type="email" required placeholder="you@channel.com" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0B0D10] border border-white/10 text-sm focus:outline-none focus:border-[#FF3B30]" />
+          <input name="email" type="email" required placeholder="you@channel.com" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0B0D10] border border-white/10 text-sm focus:outline-none focus:border-[#FF3B30]" />
         </div>
         <div>
           <label class="block text-xs text-slate-300 mb-1.5">Package</label>
-          <select id="package-select" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0B0D10] border border-white/10 text-sm focus:outline-none focus:border-[#FF3B30]">
-            <option value="Single Thumbnail">Single Thumbnail ($75)</option>
-            <option value="4-Pack Starter">4-Pack Starter ($260)</option>
-            <option value="Monthly Retainer">Monthly Retainer ($850/mo)</option>
-          </select>
+          <select name="package" id="package-select" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0B0D10] border border-white/10 text-sm focus:outline-none focus:border-[#FF3B30]"></select>
         </div>
       </div>
       <div>
         <label class="block text-xs text-slate-300 mb-1.5">Video Topic / Goal</label>
-        <textarea rows="3" required placeholder="Tell me about your upcoming video or monthly upload schedule..." class="w-full px-3.5 py-2.5 rounded-lg bg-[#0B0D10] border border-white/10 text-sm focus:outline-none focus:border-[#FF3B30]"></textarea>
+        <textarea name="message" rows="3" required placeholder="Tell me about your upcoming video or monthly upload schedule..." class="w-full px-3.5 py-2.5 rounded-lg bg-[#0B0D10] border border-white/10 text-sm focus:outline-none focus:border-[#FF3B30]"></textarea>
       </div>
-      <button type="submit" class="w-full py-3 rounded-xl bg-[#FF3B30] hover:bg-[#e0352b] text-white font-semibold text-sm transition">Send Inquiry</button>
-      <p id="form-status" class="hidden text-center text-sm text-emerald-400 font-medium pt-1">Inquiry received! Rajkumar will reply within 24 hours.</p>
+      <button id="contact-submit" type="submit" class="w-full py-3 rounded-xl bg-[#FF3B30] hover:bg-[#e0352b] text-white font-semibold text-sm transition">Send Inquiry</button>
+      <p id="form-status" class="hidden text-center text-sm text-emerald-400 font-medium pt-1"></p>
     </form>
   </section>
 
   <!-- Footer -->
-  <footer class="border-t border-white/10 py-8 text-center text-xs text-slate-400">
+  <footer id="site-footer" class="border-t border-white/10 py-8 text-center text-xs text-slate-400">
     © 2026 Rajkumar Kharatmol • YouTube Thumbnail Design
   </footer>
 
@@ -271,103 +209,224 @@
   </div>
 
   <script>
-    const projects = [
-      {
-        id: 1,
-        category: 'Documentary',
-        title: 'How One Island Vanished Overnight',
-        channel: 'Deep Archive',
-        views: '1.4M views • 2 days ago',
-        duration: '24:18',
-        hook: 'GONE IN 6 HOURS',
-        sub: 'SATELLITE PROOF',
-        bg: 'from-[#0F172A] via-[#1E293B] to-[#3B0D11]',
-        svg: `<svg viewBox="0 0 120 80" class="w-28 h-20"><circle cx="60" cy="40" r="28" fill="none" stroke="#FF3B30" stroke-width="3" stroke-dasharray="6 4"/><circle cx="60" cy="40" r="8" fill="#FF3B30"/></svg>`
+    const FALLBACK_CONFIG = {
+      brand: "RAJKUMAR.DESIGN",
+      owner: "Rajkumar Kharatmol",
+      availability: {
+        text: "Available for Monthly Retainers • 2026",
+        status: "open"
       },
-      {
-        id: 2,
-        category: 'Finance',
-        title: 'Why $100K Feels Like Minimum Wage Now',
-        channel: 'Macro Signal',
-        views: '890K views • 5 days ago',
-        duration: '16:42',
-        hook: 'THE $100K TRAP',
-        sub: 'REAL PURCHASING POWER',
-        bg: 'from-[#111827] via-[#12161F] to-[#2B0E12]',
-        svg: `<svg viewBox="0 0 120 80" class="w-28 h-20"><rect x="15" y="45" width="16" height="25" rx="3" fill="#334155"/><rect x="42" y="32" width="16" height="38" rx="3" fill="#475569"/><rect x="69" y="15" width="16" height="55" rx="3" fill="#FF3B30"/></svg>`
+      contact: {
+        email: "",
+        formspreeUrl: ""
       },
-      {
-        id: 3,
-        category: 'Storytelling',
-        title: 'The Pilot Who Landed Without Engines',
-        channel: 'Blackbox Stories',
-        views: '2.1M views • 1 week ago',
-        duration: '31:05',
-        hook: 'ZERO THRUST',
-        sub: '38,000 FT GLIDE',
-        bg: 'from-[#090D16] via-[#172033] to-[#2E0F14]',
-        svg: `<svg viewBox="0 0 120 80" class="w-28 h-20"><path d="M15 22 L105 58" stroke="#FF3B30" stroke-width="4" stroke-linecap="round"/><polygon points="95,48 108,59 91,60" fill="#F8FAFC"/></svg>`
-      },
-      {
-        id: 4,
-        category: 'Finance',
-        title: 'Inside the $4B Ghost City Nobody Bought',
-        channel: 'Capital Uncut',
-        views: '640K views • 3 days ago',
-        duration: '19:50',
-        hook: '$4B EMPTY',
-        sub: '0% OCCUPANCY',
-        bg: 'from-[#0B0D10] via-[#1A1F2B] to-[#331015]',
-        svg: `<svg viewBox="0 0 120 80" class="w-28 h-20"><rect x="20" y="20" width="24" height="50" fill="#1E293B" stroke="#64748B"/><rect x="52" y="10" width="28" height="60" fill="#1E293B" stroke="#FF3B30" stroke-width="2"/><rect x="86" y="30" width="18" height="40" fill="#1E293B" stroke="#64748B"/></svg>`
+      packages: [
+        {
+          name: "Single Thumbnail",
+          tag: "/ design",
+          price: "$75",
+          description: "Ideal for testing a high-priority upload or one-off concept.",
+          popular: false,
+          features: ["1 custom 16:9 thumbnail", "2 concept directions", "48-hour turnaround"]
+        },
+        {
+          name: "4-Pack Starter",
+          tag: "/ 4 designs",
+          price: "$260",
+          description: "Built for creators launching a consistent monthly upload cadence.",
+          popular: true,
+          features: ["4 custom thumbnails", "A/B title & visual pairing", "Priority 24–48h delivery"]
+        },
+        {
+          name: "Monthly Retainer",
+          tag: "/ month",
+          price: "$850",
+          description: "Full-channel packaging partnership for high-growth YouTube teams.",
+          popular: false,
+          features: ["Up to 12 thumbnails + A/B variants", "Dedicated Slack / Discord channel", "CTR audit & packaging strategy"]
+        }
+      ],
+      projects: [
+        { id: 1, niche: "Documentary", nicheLabel: "Documentary", title: "GONE IN 6 HOURS", sampleYtTitle: "How One Island Vanished Overnight", notes: "Deep Archive • 1.4M views • 24:18 • SATELLITE PROOF", img: "" },
+        { id: 2, niche: "Finance", nicheLabel: "Finance", title: "THE $100K TRAP", sampleYtTitle: "Why $100K Feels Like Minimum Wage Now", notes: "Macro Signal • 890K views • 16:42 • REAL PURCHASING POWER", img: "" },
+        { id: 3, niche: "Storytelling", nicheLabel: "Storytelling", title: "ZERO THRUST", sampleYtTitle: "The Pilot Who Landed Without Engines", notes: "Blackbox Stories • 2.1M views • 31:05 • 38,000 FT GLIDE", img: "" },
+        { id: 4, niche: "Finance", nicheLabel: "Finance", title: "$4B EMPTY", sampleYtTitle: "Inside the $4B Ghost City Nobody Bought", notes: "Capital Uncut • 640K views • 19:50 • 0% OCCUPANCY", img: "" }
+      ],
+      beforeAfter: {
+        beforeTitle: "HOW THE 2008 HOUSING CRASH ACTUALLY HAPPENED IN DETAIL (PART 1)",
+        beforeNote: "EPISODE 42 • FULL BREAKDOWN • Subscribe & Like",
+        afterTitle: "THE $11T LIE",
+        afterNote: "One chart. Zero warning.",
+        points: [
+          { title: "01 • 12 Words → 3 Words", detail: "Cut redundant title repetition into a punchy 3-word curiosity hook readable at 168px." },
+          { title: "02 • Single Focal Anchor", detail: "Replaced 5 competing boxes with one high-contrast crashing trendline." },
+          { title: "03 • Dark-Mode Separation", detail: "Crisp #F8FAFC type and #FF3B30 accent pop cleanly against YouTube's dark feed." }
+        ]
       }
+    };
+
+    const GRADIENTS = [
+      'from-[#0F172A] via-[#1E293B] to-[#3B0D11]',
+      'from-[#111827] via-[#12161F] to-[#2B0E12]',
+      'from-[#090D16] via-[#172033] to-[#2E0F14]',
+      'from-[#0B0D10] via-[#1A1F2B] to-[#331015]'
     ];
 
-    let activeProject = projects[0];
+    let appConfig = FALLBACK_CONFIG;
+    let currentFilter = 'All';
+    let activeProject = null;
     let simMode = 'desktop';
 
-    function renderThumbVisual(p) {
+    function esc(str) {
+      return String(str ?? '').replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
+    }
+
+    function renderAvailability() {
+      const av = appConfig.availability || FALLBACK_CONFIG.availability;
+      const dot = document.getElementById('availability-dot');
+      const txt = document.getElementById('availability-text');
+      txt.textContent = av.text || '';
+      const status = (av.status || 'open').toLowerCase();
+      if (status === 'open') {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+      } else if (status === 'limited') {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-[#FF3B30]';
+      }
+    }
+
+    function renderThumbVisual(p, idx = 0) {
+      if (p.img && p.img.trim()) {
+        return `<img src="${esc(p.img)}" alt="${esc(p.sampleYtTitle || p.title)}" class="w-full h-full object-cover" />`;
+      }
+      const bg = GRADIENTS[idx % GRADIENTS.length];
       return `
-        <div class="w-full h-full bg-gradient-to-br ${p.bg} p-5 sm:p-6 flex items-center justify-between relative overflow-hidden">
-          <div class="z-10 max-w-[65%]">
-            <span class="inline-block px-2 py-0.5 rounded bg-[#FF3B30] text-[10px] font-bold uppercase tracking-wider text-white mb-2">${p.category}</span>
-            <h4 class="text-xl sm:text-2xl font-black tracking-tight leading-none text-white">${p.hook}</h4>
-            <p class="text-[11px] sm:text-xs text-slate-300 mt-2 font-medium">${p.sub}</p>
+        <div class="w-full h-full bg-gradient-to-br ${bg} p-5 sm:p-6 flex items-center justify-between relative overflow-hidden">
+          <div class="z-10 max-w-[75%]">
+            <span class="inline-block px-2 py-0.5 rounded bg-[#FF3B30] text-[10px] font-bold uppercase tracking-wider text-white mb-2">${esc(p.nicheLabel || p.niche)}</span>
+            <h4 class="text-xl sm:text-2xl font-black tracking-tight leading-none text-white">${esc(p.title)}</h4>
+            <p class="text-[11px] sm:text-xs text-slate-300 mt-2 font-medium line-clamp-2">${esc(p.notes)}</p>
           </div>
-          <div class="z-10 opacity-95">${p.svg}</div>
-          <span class="absolute bottom-2.5 right-2.5 px-1.5 py-0.5 rounded bg-black/85 text-[11px] font-semibold text-white">${p.duration}</span>
+          <div class="z-10 opacity-85 shrink-0">
+            <svg viewBox="0 0 100 70" class="w-20 h-14">
+              <rect x="6" y="6" width="88" height="58" rx="8" fill="#12161F" stroke="rgba(255,255,255,0.18)" />
+              <circle cx="50" cy="35" r="16" fill="none" stroke="#FF3B30" stroke-width="3" />
+              <polygon points="46,28 58,35 46,42" fill="#F8FAFC" />
+            </svg>
+          </div>
         </div>
       `;
     }
 
-    function renderWork(filter = 'All') {
+    function renderFilters() {
+      const projects = appConfig.projects || [];
+      const niches = ['All', ...Array.from(new Set(projects.map(p => p.niche).filter(Boolean)))];
+      const container = document.getElementById('work-filters');
+      container.innerHTML = niches.map(n => {
+        const active = n === currentFilter;
+        return `<button data-filter="${esc(n)}" class="filter-btn px-4 py-1.5 rounded-lg text-xs font-semibold ${active ? 'bg-[#FF3B30] text-white' : 'card-surface text-slate-300 hover:text-white'}">${esc(n)}</button>`;
+      }).join('');
+      container.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.dataset.filter;
+          renderFilters();
+          renderWork();
+        });
+      });
+    }
+
+    function renderWork() {
+      const projects = appConfig.projects || [];
       const grid = document.getElementById('work-grid');
-      const items = filter === 'All' ? projects : projects.filter(p => p.category === filter);
-      grid.innerHTML = items.map(p => `
-        <article onclick="openModal(${p.id})" class="group cursor-pointer card-surface rounded-2xl overflow-hidden hover:border-[#FF3B30]/60 transition">
-          <div class="aspect-video overflow-hidden">${renderThumbVisual(p)}</div>
-          <div class="p-4 flex items-center justify-between">
-            <div>
-              <h3 class="font-bold text-sm sm:text-base group-hover:text-[#FF3B30] transition">${p.title}</h3>
-              <p class="text-xs text-slate-400 mt-0.5">${p.channel} • ${p.views}</p>
+      const items = currentFilter === 'All' ? projects : projects.filter(p => p.niche === currentFilter);
+      if (!items.length) {
+        grid.innerHTML = '<p class="text-sm text-slate-400 col-span-full">No projects in this category yet.</p>';
+        return;
+      }
+      grid.innerHTML = items.map((p, idx) => `
+        <article onclick="openModal(${Number(p.id)})" class="group cursor-pointer card-surface rounded-2xl overflow-hidden hover:border-[#FF3B30]/60 transition">
+          <div class="aspect-video overflow-hidden">${renderThumbVisual(p, idx)}</div>
+          <div class="p-4 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <h3 class="font-bold text-sm sm:text-base group-hover:text-[#FF3B30] transition truncate">${esc(p.sampleYtTitle || p.title)}</h3>
+              <p class="text-xs text-slate-400 mt-0.5 truncate">${esc(p.notes || p.nicheLabel || p.niche)}</p>
             </div>
-            <span class="text-xs font-semibold text-[#FF3B30]">Preview →</span>
+            <span class="text-xs font-semibold text-[#FF3B30] shrink-0">Preview →</span>
           </div>
         </article>
       `).join('');
     }
 
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach(b => {
-          b.className = 'filter-btn px-4 py-1.5 rounded-lg text-xs font-semibold card-surface text-slate-300 hover:text-white';
-        });
-        btn.className = 'filter-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-[#FF3B30] text-white';
-        renderWork(btn.dataset.filter);
-      });
-    });
+    function renderBeforeAfter() {
+      const ba = appConfig.beforeAfter || FALLBACK_CONFIG.beforeAfter;
+      document.getElementById('ba-before-title').textContent = ba.beforeTitle || '';
+      document.getElementById('ba-before-note').textContent = ba.beforeNote || '';
+      document.getElementById('ba-after-title').textContent = ba.afterTitle || '';
+      document.getElementById('ba-after-note').textContent = ba.afterNote || '';
+      const pts = ba.points || [];
+      document.getElementById('ba-points').innerHTML = pts.map(pt => `
+        <div class="p-4 rounded-xl bg-[#0B0D10] border border-white/10">
+          <p class="text-xs font-bold text-[#FF3B30]">${esc(pt.title)}</p>
+          <p class="text-sm text-slate-300 mt-1">${esc(pt.detail)}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderPackages() {
+      const pkgs = appConfig.packages || [];
+      const grid = document.getElementById('packages-grid');
+      const select = document.getElementById('package-select');
+      grid.innerHTML = pkgs.map(pkg => `
+        <div class="card-surface rounded-2xl p-6 ${pkg.popular ? 'border-[#FF3B30]/60 relative' : ''} flex flex-col justify-between">
+          ${pkg.popular ? '<span class="absolute -top-3 right-5 px-2.5 py-0.5 rounded-full bg-[#FF3B30] text-[11px] font-bold">POPULAR</span>' : ''}
+          <div>
+            <h3 class="text-lg font-bold">${esc(pkg.name)}</h3>
+            <p class="text-3xl font-extrabold mt-3">${esc(pkg.price)} <span class="text-xs font-normal text-slate-400">${esc(pkg.tag)}</span></p>
+            ${pkg.description ? `<p class="text-xs text-slate-400 mt-2">${esc(pkg.description)}</p>` : ''}
+            <ul class="mt-4 space-y-2 text-sm text-slate-300">
+              ${(pkg.features || []).map(f => `<li>• ${esc(f)}</li>`).join('')}
+            </ul>
+          </div>
+          <button onclick="selectPackage('${esc(pkg.name).replace(/'/g, "\\'")}')" class="mt-6 w-full py-2.5 rounded-xl ${pkg.popular ? 'bg-[#FF3B30] hover:bg-[#e0352b] text-white' : 'card-surface hover:border-[#FF3B30]'} text-sm font-semibold transition">Select ${esc(pkg.name)}</button>
+        </div>
+      `).join('');
+      select.innerHTML = pkgs.map(pkg => `<option value="${esc(pkg.name)}">${esc(pkg.name)} (${esc(pkg.price)}${pkg.tag ? ' ' + esc(pkg.tag) : ''})</option>`).join('');
+    }
+
+    function renderContactInfo() {
+      const contact = appConfig.contact || {};
+      const emailLine = document.getElementById('contact-email-line');
+      const emailLink = document.getElementById('contact-email-link');
+      if (contact.email && contact.email.trim()) {
+        emailLink.textContent = contact.email;
+        emailLink.href = `mailto:${contact.email}`;
+        emailLine.classList.remove('hidden');
+      } else {
+        emailLine.classList.add('hidden');
+      }
+    }
+
+    function renderAll() {
+      if (appConfig.brand) {
+        document.getElementById('nav-brand').textContent = appConfig.brand;
+        document.title = `${appConfig.brand} — YouTube Thumbnail Design`;
+      }
+      if (appConfig.owner) {
+        document.getElementById('site-footer').textContent = `© 2026 ${appConfig.owner} • YouTube Thumbnail Design`;
+      }
+      renderAvailability();
+      renderFilters();
+      renderWork();
+      renderBeforeAfter();
+      renderPackages();
+      renderContactInfo();
+    }
 
     function openModal(id) {
-      activeProject = projects.find(p => p.id === id);
+      const projects = appConfig.projects || [];
+      activeProject = projects.find(p => Number(p.id) === Number(id)) || projects[0];
+      if (!activeProject) return;
       document.getElementById('yt-modal').classList.remove('hidden');
       renderSimulator();
     }
@@ -389,15 +448,19 @@
 
     function renderSimulator() {
       const frame = document.getElementById('sim-frame');
+      const idx = Math.max(0, (appConfig.projects || []).indexOf(activeProject));
+      const thumbHtml = renderThumbVisual(activeProject, idx);
+      const ytTitle = esc(activeProject.sampleYtTitle || activeProject.title);
+      const ytNotes = esc(activeProject.notes || activeProject.nicheLabel || activeProject.niche);
       if (simMode === 'mobile') {
         frame.className = 'bg-[#0F0F0F] rounded-2xl p-3 border border-white/15 max-w-[340px] mx-auto';
         frame.innerHTML = `
-          <div class="aspect-video rounded-xl overflow-hidden">${renderThumbVisual(activeProject)}</div>
+          <div class="aspect-video rounded-xl overflow-hidden">${thumbHtml}</div>
           <div class="flex gap-3 mt-3">
             <div class="w-9 h-9 rounded-full bg-[#FF3B30] shrink-0 flex items-center justify-center text-xs font-bold">RK</div>
             <div>
-              <p class="text-sm font-semibold text-white leading-snug">${activeProject.title}</p>
-              <p class="text-xs text-neutral-400 mt-1">${activeProject.channel} • ${activeProject.views}</p>
+              <p class="text-sm font-semibold text-white leading-snug">${ytTitle}</p>
+              <p class="text-xs text-neutral-400 mt-1">${ytNotes}</p>
             </div>
           </div>
         `;
@@ -406,12 +469,12 @@
         frame.innerHTML = `
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <div class="aspect-video rounded-xl overflow-hidden ring-2 ring-[#FF3B30]">${renderThumbVisual(activeProject)}</div>
+              <div class="aspect-video rounded-xl overflow-hidden ring-2 ring-[#FF3B30]">${thumbHtml}</div>
               <div class="flex gap-3 mt-2.5">
                 <div class="w-8 h-8 rounded-full bg-[#FF3B30] shrink-0 flex items-center justify-center text-xs font-bold">RK</div>
                 <div>
-                  <p class="text-sm font-semibold text-white leading-snug">${activeProject.title}</p>
-                  <p class="text-xs text-neutral-400 mt-0.5">${activeProject.channel} • ${activeProject.views}</p>
+                  <p class="text-sm font-semibold text-white leading-snug">${ytTitle}</p>
+                  <p class="text-xs text-neutral-400 mt-0.5">${ytNotes}</p>
                 </div>
               </div>
             </div>
@@ -442,19 +505,65 @@
     window.addEventListener('pointermove', e => { if (dragging) updateSlider(e.clientX); });
     window.addEventListener('pointerup', () => { dragging = false; });
 
-    // Package pre-fill
     function selectPackage(pkg) {
       document.getElementById('package-select').value = pkg;
       document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
     }
 
     // Contact form submit
-    document.getElementById('contact-form').addEventListener('submit', e => {
+    document.getElementById('contact-form').addEventListener('submit', async e => {
       e.preventDefault();
-      document.getElementById('form-status').classList.remove('hidden');
+      const form = e.target;
+      const statusEl = document.getElementById('form-status');
+      const submitBtn = document.getElementById('contact-submit');
+      const formspreeUrl = (appConfig.contact && appConfig.contact.formspreeUrl || '').trim();
+
+      if (formspreeUrl) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+        try {
+          const res = await fetch(formspreeUrl, {
+            method: 'POST',
+            headers: { 'Accept': 'application/json' },
+            body: new FormData(form)
+          });
+          if (res.ok) {
+            statusEl.className = 'text-center text-sm text-emerald-400 font-medium pt-1';
+            statusEl.textContent = `Inquiry sent! ${appConfig.owner || 'Rajkumar'} will reply within 24 hours.`;
+            form.reset();
+          } else {
+            throw new Error('Submission failed');
+          }
+        } catch (err) {
+          statusEl.className = 'text-center text-sm text-[#FF3B30] font-medium pt-1';
+          statusEl.textContent = 'Could not send via Formspree. Please try again or email directly.';
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send Inquiry';
+        }
+      } else {
+        statusEl.className = 'text-center text-sm text-emerald-400 font-medium pt-1';
+        statusEl.textContent = `Inquiry received! ${appConfig.owner || 'Rajkumar'} will reply within 24 hours.`;
+        form.reset();
+      }
+      statusEl.classList.remove('hidden');
     });
 
-    renderWork('All');
+    async function init() {
+      renderAll();
+      try {
+        const res = await fetch('./config.json', { cache: 'no-store' });
+        if (res.ok) {
+          const loaded = await res.json();
+          appConfig = { ...FALLBACK_CONFIG, ...loaded };
+          renderAll();
+        }
+      } catch (err) {
+        console.warn('Using fallback config:', err);
+      }
+    }
+
+    init();
   </script>
 </body>
 </html>
